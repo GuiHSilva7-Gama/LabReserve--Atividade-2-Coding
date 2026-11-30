@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LabReserve - sistema acadêmico demonstrativo para reserva de laboratórios.">
+  <title>LabReserve | Reserva de Laboratórios</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LabReserve - início" data-page="dashboard">
+      <span class="brand-icon">⌘</span>
+      <span><strong>LabReserve</strong><small>Reserva de Laboratórios</small></span>
+    </a>
+    <div class="user-area">
+      <label class="sr-only" for="profileSelect">Perfil de demonstração</label>
+      <select id="profileSelect" aria-label="Selecionar perfil">
+        <option value="Estudante">Estudante</option>
+        <option value="Professor">Professor</option>
+        <option value="Administrador">Administrador</option>
+      </select>
+      <span class="user-avatar" id="userAvatar">E</span>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU PRINCIPAL</div>
+      <nav aria-label="Navegação principal">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-link" data-page="laboratorios"><span>▤</span> Laboratórios</button>
+        <button class="nav-link" data-page="reservas"><span>＋</span> Nova reserva</button>
+        <button class="nav-link" data-page="minhas-reservas"><span>▣</span> Minhas reservas</button>
+        <button class="nav-link admin-only" data-page="administracao"><span>⚙</span> Administração</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">i</span>
+        <div><strong>Projeto acadêmico</strong><p>Dados fictícios para demonstração.</p></div>
+      </div>
+      <div class="sidebar-footer">LabReserve · 2026</div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">PAINEL INICIAL</p><h1>Visão geral</h1><p class="muted">Acompanhe os laboratórios e suas reservas.</p></div>
+          <button class="button primary" data-go="reservas">＋ Nova reserva</button>
+        </div>
+        <div class="welcome-card">
+          <div><p class="welcome-kicker">BEM-VINDO AO LABRESERVE</p><h2>Organize seus horários de laboratório.</h2><p>Consulte os espaços disponíveis e faça sua reserva em poucos passos.</p></div>
+          <div class="welcome-symbol" aria-hidden="true">⚗</div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="section-heading"><div><h2>Laboratórios disponíveis</h2><p class="muted">Conheça os espaços cadastrados no sistema.</p></div><button class="text-button" data-go="laboratorios">Ver todos →</button></div>
+        <div class="lab-grid" id="dashboardLabs"></div>
+        <div class="section-heading"><div><h2>Reservas recentes</h2><p class="muted">Últimas solicitações registradas neste navegador.</p></div><button class="text-button" data-go="minhas-reservas">Ver reservas →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Laboratório</th><th>Data</th><th>Horário</th><th>Solicitante</th><th>Status</th></tr></thead><tbody id="recentReservations"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-laboratorios">
+        <div class="page-heading"><div><p class="eyebrow">ESPAÇOS</p><h1>Laboratórios</h1><p class="muted">Consulte os espaços disponíveis para atividades acadêmicas.</p></div></div>
+        <div class="filter-row"><input type="search" id="labSearch" placeholder="Buscar laboratório..." aria-label="Buscar laboratório"><select id="capacityFilter" aria-label="Filtrar capacidade"><option value="">Todas as capacidades</option><option value="20">Até 20 pessoas</option><option value="21">Mais de 20 pessoas</option></select></div>
+        <div class="lab-grid" id="allLabs"></div>
+      </section>
+
+      <section class="page" id="page-reservas">
+        <div class="page-heading"><div><p class="eyebrow">AGENDAMENTO</p><h1>Nova reserva</h1><p class="muted">Preencha os dados para reservar um laboratório.</p></div></div>
+        <div class="content-card form-card">
+          <div class="form-intro"><span class="form-icon">▦</span><div><h2>Dados da reserva</h2><p>Os horários são reservados automaticamente quando estão livres.</p></div></div>
+          <form id="reservationForm">
+            <div class="form-grid">
+              <div class="field full"><label for="requesterName">Nome do solicitante</label><input id="requesterName" name="requesterName" type="text" maxlength="60" placeholder="Digite seu nome completo" required></div>
+              <div class="field"><label for="requesterProfile">Perfil</label><select id="requesterProfile"><option>Estudante</option><option>Professor</option><option>Administrador</option></select></div>
+              <div class="field"><label for="labSelect">Laboratório</label><select id="labSelect" required></select></div>
+              <div class="field"><label for="reservationDate">Data</label><input id="reservationDate" type="date" required></div>
+              <div class="field"><label for="reservationTime">Horário de início</label><select id="reservationTime" required><option value="">Selecione um horário</option></select></div>
+              <div class="field full"><label for="reservationPurpose">Finalidade da reserva</label><textarea id="reservationPurpose" rows="3" maxlength="180" placeholder="Ex.: atividade prática da disciplina..." required></textarea></div>
+            </div>
+            <div class="availability-message" id="availabilityMessage">Escolha um laboratório, uma data e um horário para verificar a disponibilidade.</div>
+            <div class="form-actions"><button class="button secondary" type="reset">Limpar</button><button class="button primary" type="submit">Confirmar reserva</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="page-minhas-reservas">
+        <div class="page-heading"><div><p class="eyebrow">AGENDAMENTOS</p><h1>Minhas reservas</h1><p class="muted">Consulte e gerencie suas solicitações.</p></div></div>
+        <div class="filter-row"><input type="search" id="reservationSearch" placeholder="Buscar por laboratório..." aria-label="Buscar reservas"><select id="statusFilter" aria-label="Filtrar status"><option value="">Todos os status</option><option value="Aprovada">Aprovadas</option><option value="Cancelada">Canceladas</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>Laboratório</th><th>Data</th><th>Horário</th><th>Solicitante</th><th>Status</th><th>Ação</th></tr></thead><tbody id="myReservations"></tbody></table></div>
+        <p class="table-help" id="reservationScope"></p>
+      </section>
+
+      <section class="page" id="page-administracao">
+        <div class="page-heading"><div><p class="eyebrow">GERENCIAMENTO</p><h1>Administração</h1><p class="muted">Cadastre e organize os laboratórios do sistema.</p></div></div>
+        <div class="admin-grid">
+          <div class="content-card">
+            <div class="form-intro"><span class="form-icon">＋</span><div><h2>Novo laboratório</h2><p>Adicione um espaço à lista de laboratórios.</p></div></div>
+            <form id="labForm">
+              <div class="field"><label for="newLabName">Nome</label><input id="newLabName" maxlength="50" required placeholder="Ex.: Laboratório de Robótica"></div>
+              <div class="field"><label for="newLabCapacity">Capacidade (pessoas)</label><input id="newLabCapacity" type="number" min="1" max="200" required placeholder="Ex.: 20"></div>
+              <div class="field"><label for="newLabDescription">Descrição / equipamentos</label><textarea id="newLabDescription" rows="3" maxlength="120" required placeholder="Descreva brevemente o espaço"></textarea></div>
+              <button class="button primary" type="submit">Cadastrar laboratório</button>
+            </form>
+          </div>
+          <div class="content-card">
+            <div class="form-intro"><span class="form-icon">▤</span><div><h2>Laboratórios cadastrados</h2><p>Remova espaços que não serão utilizados na demonstração.</p></div></div>
+            <div id="adminLabList" class="admin-lab-list"></div>
+          </div>
+        </div>
+        <div class="section-heading"><div><h2>Todas as reservas</h2><p class="muted">Visão administrativa dos agendamentos.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Laboratório</th><th>Data</th><th>Horário</th><th>Solicitante</th><th>Perfil</th><th>Status</th></tr></thead><tbody id="adminReservations"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="mobile-footer">LabReserve · Projeto acadêmico demonstrativo</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
