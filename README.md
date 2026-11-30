@@ -41,3 +41,5 @@ Os dados são armazenados localmente no navegador por meio do LocalStorage. A ve
 2. Extraia os arquivos, caso necessário.
 3. Abra o arquivo `index.html` em seu navegador.
 4. Utilize as funcionalidades disponíveis para testar o sistema.
+
+Projeto LabReserve — atualização da publicação.
